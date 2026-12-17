@@ -22,3 +22,9 @@ jobs:
 
       - name: Test connection
         run: ssh -o StrictHostKeyChecking=accept-new deploy@rhel9020 'systemctl --user list-units --type=service'
+
+      - name: Copy files
+        run: scp -o StrictHostKeyChecking=accept-new seerr.container deploy@rhel9020:~/.config/containers/systemd/
+
+      - name: Restart containers
+        run: ssh deploy@rhel9020 'systemctl --user daemon-reload && systemctl --user restart seerr'
