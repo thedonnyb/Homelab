@@ -1,0 +1,18 @@
+# ~/.config/containers/systemd/seerr.container
+[Unit]
+Description=Seerr
+After=network-online.target
+
+[Container]
+ContainerName=seerr
+Image=ghcr.io/seerr-team/seerr:v3.4.1
+PublishPort=5055:5055
+Volume=/home/don/Pirate/config/seerr:/app/config:Z,U
+Environment=TZ=America/Chicago
+Network=media.network
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
