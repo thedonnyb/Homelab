@@ -3,6 +3,9 @@ on:
   push:
     branches: [containers]
 
+env:
+  HOST: deploy@rhel9020
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -19,12 +22,22 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
+          echo "${{ vars.KNOWN_HOSTS }}" > ~/.ssh/known_hosts
 
-      - name: Test connection
-        run: ssh -o StrictHostKeyChecking=accept-new deploy@rhel9020 'systemctl --user list-units --type=service'
+      - name: Copy files to staging
+        run: |
+          ssh ${{ env.HOST }} 'mkdir -p ~/staging'
+          scp *.container ${{ env.HOST }}:~/staging/
 
-      - name: Copy files
-        run: scp -o StrictHostKeyChecking=accept-new seerr.container deploy@rhel9020:~/.config/containers/systemd/
+      - name: Check syntax
+        run: ssh ${{ env.HOST }} 'QUADLET_UNIT_DIRS=$HOME/staging:$HOME/.config/containers/systemd /usr/libexec/podman/quadlet -dryrun -user > /dev/null'
 
-      - name: Restart containers
-        run: ssh deploy@rhel9020 'systemctl --user daemon-reload && systemctl --user restart seerr'
+      - name: Install files
+        run: |
+          ssh ${{ env.HOST }} '
+          for c in ~/staging/*.container; do
+            name=$(basename "$c")
+            if ! cmp -s "$c" ~/.config/containers/systemd/"$name"; then
+              cp "$c" ~/.config/containers/systemd/
+            fi
+          done'
