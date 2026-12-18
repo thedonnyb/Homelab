@@ -35,9 +35,22 @@ jobs:
       - name: Install files
         run: |
           ssh ${{ env.HOST }} '
+          rm -f ~/staging/changed.txt
           for c in ~/staging/*.container; do
             name=$(basename "$c")
             if ! cmp -s "$c" ~/.config/containers/systemd/"$name"; then
               cp "$c" ~/.config/containers/systemd/
+              echo "${name%.container}" >> ~/staging/changed.txt
             fi
           done'
+
+      
+      - name: Restart changed containers
+        run: |
+          ssh ${{ env.HOST }} '
+          systemctl --user daemon-reload
+          if [ -f ~/staging/changed.txt ]; then
+            for s in $(cat ~/staging/changed.txt); do
+              systemctl --user restart "$s"
+            done
+          fi'
