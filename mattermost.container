@@ -48,7 +48,7 @@ Environment=PGID=2000
 Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
-EnvironmentFile=/home/don/.env/mattermost/.env
+EnvironmentFile=%h/.env/mattermost.env
 
 # ------ IMAGE ------
 # Image to run. Pin a version tag (e.g. :4.0) instead of :latest.
@@ -73,12 +73,13 @@ HostName=mattermost
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
 #   %h expands to your home directory.
-Volume=/home/don/mm-cert-bot/mattermost/client:/mattermost/client/plugins:Z,U
-Volume=/home/don/mm-cert-bot/mattermost/config:/mattermost/config:Z,U
-Volume=/home/don/mm-cert-bot/data/mattermost:/mattermost/data:z,U
-Volume=/home/don/mm-cert-bot/mattermost/logs:/mattermost/logs:Z,U
-Volume=/home/don/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z,U
+Volume=%h/mm-cert-bot/mattermost/client:/mattermost/client/plugins:Z,U
+Volume=%h/mm-cert-bot/mattermost/config:/mattermost/config:Z,U
+Volume=%h/mm-cert-bot/data/mattermost:/mattermost/data:z,U
+Volume=%h/mm-cert-bot/mattermost/logs:/mattermost/logs:Z,U
+Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z,U
 
+WantedBy=default.target
 
 [Service]
 # Restart policy for the container.
@@ -94,4 +95,4 @@ TimeoutStartSec=300
 
 [Install]
 # Makes `systemctl --user enable` auto-start it at login/boot.
-WantedBy=multi-user.target
+WantedBy=default.target

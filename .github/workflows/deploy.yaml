@@ -1,8 +1,11 @@
 name: Homelab Maintenance
 on:
   push:
-    branches: [containers]
+    branches: [main]
+    paths:
+      - '**.container'
 
+      
 env:
   HOST: deploy@rhel9020
 
