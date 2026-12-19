@@ -74,8 +74,8 @@ PublishPort=9696:9696
 #   :U = CHOWN the host folder to the container's user (fixes permission errors)
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-# Volume=%h/<app_name>/config:/config:Z,U
-# Volume=%h/<app_name>/data:/data:z,U
+# Volume=srv/Pirate/config:/config:Z,U
+# Volume=/srv/Pirate/data:/data:z,U
 
 
 [Service]

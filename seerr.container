@@ -90,8 +90,8 @@ PublishPort=5055:5055
 #   :U = CHOWN the host folder to the container's user (fixes permission errors)
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/Pirate/config/seerr:/app/config:Z,U
-Volume=%h/Pirate/data:/data:z,U
+Volume=srv/Pirate/config/seerr:/app/config:Z,U
+Volume=/srv/Pirate/data:/data:z,U
 
 
 [Service]
