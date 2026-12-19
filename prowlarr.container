@@ -42,8 +42,8 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=1000
-Environment=PGID=1000
+Environment=PUID=1016
+Environment=PGID=1016
 Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
@@ -74,8 +74,8 @@ PublishPort=9696:9696
 #   :U = CHOWN the host folder to the container's user (fixes permission errors)
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-# Volume=srv/Pirate/config:/config:Z,U
-# Volume=/srv/Pirate/data:/data:z,U
+Volume=/srv/Pirate/config:/config:Z
+Volume=/srv/Pirate/data:/data:z
 
 
 [Service]
