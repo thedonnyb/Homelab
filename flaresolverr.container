@@ -67,9 +67,11 @@ PublishPort=8191:8191
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-# Volume=%h/Pirate/config/flaresolverr:/config:Z
-# Volume=%h/<app_name>/data:/data:z
+# Volume=/srv/Pirate/config/flaresolverr:/config:Z,U
+# Volume=/srv/Pirate/data:/data:z,U
 
 
 [Service]
