@@ -79,7 +79,7 @@ Volume=%h/mm-cert-bot/data/mattermost:/mattermost/data:z,U
 Volume=%h/mm-cert-bot/mattermost/logs:/mattermost/logs:Z,U
 Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z,U
 
-WantedBy=default.target
+
 
 [Service]
 # Restart policy for the container.
