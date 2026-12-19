@@ -68,12 +68,14 @@ PublishPort=9696:9696
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
-Volume=%h/Pirate/config/prowlarr:/config:Z
+# Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-# Volume=%h/<app_name>/config:/config:Z
-# Volume=%h/<app_name>/data:/data:z
+# Volume=%h/<app_name>/config:/config:Z,U
+# Volume=%h/<app_name>/data:/data:z,U
 
 
 [Service]

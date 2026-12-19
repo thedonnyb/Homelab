@@ -1,12 +1,10 @@
 # ~/.config/containers/systemd/seerr.container
 
-[Container]
-ContainerName=seerr
-Image=ghcr.io/seerr-team/seerr:v3.4.1
-PublishPort=5055:5055
-Volume=/home/don/Pirate/config/seerr:/app/config:Z,U
-Environment=TZ=America/Chicago
-Network=media.network
+
+
+
+
+
 
 [Service]
 Restart=always
@@ -56,8 +54,8 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=1000
-Environment=PGID=1000
+# Environment=PUID=1000
+# Environment=PGID=1000
 Environment=TZ=America/Chicago
 
 #Incase container creates any other files, they know to keep the same env id's
@@ -70,7 +68,7 @@ UserNS=keep-id
 # ------ IMAGE ------
 # Image to run. Pin a version tag (e.g. :4.0) instead of :latest.
 # Find images with: podman search <name>
-Image=docker.io/linuxserver/sonarr:4.0.20.3014-ls1
+Image=ghcr.io/seerr-team/seerr:v3.4.1
 
 # ------ NETWORKING ------
 # Join a user-defined network so containers reach each other BY NAME.
@@ -82,16 +80,18 @@ Network=media.network
 HostName=sonarr
 
 # Expose a container port to the host for local access.
-PublishPort=8989:8989
+PublishPort=5055:5055
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/Pirate/config/sonarr:/config:Z
-Volume=%h/Pirate/data:/data:z
+Volume=%h/Pirate/config/seerr:/app/config:Z,U
+Volume=%h/Pirate/data:/data:z,U
 
 
 [Service]

@@ -39,9 +39,9 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=1000
-Environment=PGID=1000
-Environment=TZ=America/Chicago
+# Environment=PUID=1000
+# Environment=PGID=1000
+# Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
 # EnvironmentFile=%h/<app_name>/.env
@@ -61,16 +61,18 @@ Network=media.network
 HostName=bazarr
 
 # Expose a container port to the host for local access.
-PublishPort=6767:6767
+# PublishPort=6767:6767
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/Pirate/config/bazarr:/config:Z
-Volume=%h/Pirate/data:/data:z
+Volume=%h/Pirate/config/bazarr:/config:Z,U
+Volume=%h/Pirate/data:/data:z,U
 
 
 [Service]

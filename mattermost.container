@@ -72,6 +72,8 @@ HostName=mattermost
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 Volume=%h/mm-cert-bot/mattermost/client:/mattermost/client/plugins:Z,U
 Volume=%h/mm-cert-bot/mattermost/config:/mattermost/config:Z,U

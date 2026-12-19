@@ -70,9 +70,11 @@ PublishPort=7878:7878
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/Pirate/config/radarr:/config:Z
-Volume=%h/Pirate/data:/data:z
+Volume=%h/Pirate/config/radarr:/config:Z,U
+Volume=%h/Pirate/data:/data:z,U
 
 [Service]
 # Restart policy for the container.
