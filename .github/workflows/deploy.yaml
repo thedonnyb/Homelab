@@ -57,6 +57,6 @@ jobs:
           systemctl --user daemon-reload
           if [ -f ~/staging/changed.txt ]; then
             for s in $(cat ~/staging/changed.txt); do
-              systemctl --user restart "$s"
+              timeout 120 systemctl --user restart "$s"
             done
           fi'

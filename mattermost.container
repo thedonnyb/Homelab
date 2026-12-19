@@ -75,20 +75,20 @@ HostName=mattermost
 #   :U = CHOWN the host folder to the container's user (fixes permission errors)
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/mm-cert-bot/mattermost/client:/mattermost/client/plugins:Z,U
-Volume=%h/mm-cert-bot/mattermost/config:/mattermost/config:Z,U
-Volume=%h/mm-cert-bot/data/mattermost:/mattermost/data:z,U
-Volume=%h/mm-cert-bot/mattermost/logs:/mattermost/logs:Z,U
-Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z,U
+Volume=%h/mm-cert-bot/mattermost/client:/mattermost/client/plugins:Z
+Volume=%h/mm-cert-bot/mattermost/config:/mattermost/config:Z
+Volume=%h/mm-cert-bot/data/mattermost:/mattermost/data:z
+Volume=%h/mm-cert-bot/mattermost/logs:/mattermost/logs:Z
+Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z
 
 
 
 [Service]
 # Restart policy for the container.
-Restart=always
+Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=300
+TimeoutStartSec=1min
 
 # Mount the container's root filesystem read-only. The app can only
 # write to mounted Volumes (/config, /data) — hardens against tampering.
