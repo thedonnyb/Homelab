@@ -38,8 +38,8 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=1000
-Environment=PGID=1000
+Environment=PUID=1016
+Environment=PGID=1016
 Environment=TZ=America/Chicago
 
 #Incase container creates any other files, they know to keep the same env id's
@@ -72,8 +72,8 @@ PublishPort=8989:8989
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
 #   %h expands to your home directory.
-Volume=%h/Pirate/config/sonarr:/config:Z
-Volume=%h/Pirate/data:/data:z
+Volume=/srv/Pirate/config/sonarr:/config:Z
+Volume=/srv/Pirate/data:/data:z
 
 
 [Service]
