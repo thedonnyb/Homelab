@@ -54,9 +54,19 @@ jobs:
       - name: Restart changed containers
         run: |
           ssh ${{ env.HOST }} '
-          systemctl --user daemon-reload
-          if [ -f ~/staging/changed.txt ]; then
-            for s in $(cat ~/staging/changed.txt); do
-              timeout 120 systemctl --user restart "$s"
-            done
-          fi'
+        systemctl --user daemon-reload
+        failed=0
+        if [ -f ~/staging/changed.txt ]; then
+          for s in $(cat ~/staging/changed.txt); do
+            if ! timeout 120 systemctl --user restart "$s"; then
+              echo "FAILED to restart: $s"; failed=1; continue
+            fi
+            sleep 15
+            if ! systemctl --user is-active --quiet "$s"; then
+              echo "NOT RUNNING: $s"
+              systemctl --user status "$s" --no-pager -n 20
+              failed=1
+            fi
+          done
+        fi
+        exit $failed
