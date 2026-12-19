@@ -30,7 +30,7 @@ jobs:
       - name: Copy files to staging
         run: |
           ssh ${{ env.HOST }} 'mkdir -p ~/staging'
-          scp *.container ${{ env.HOST }}:~/staging/
+          scp *.container *.network ${{ env.HOST }}:~/staging/
 
       - name: Check syntax
         run: ssh ${{ env.HOST }} 'QUADLET_UNIT_DIRS=$HOME/staging:$HOME/.config/containers/systemd /usr/libexec/podman/quadlet -dryrun -user > /dev/null'
@@ -39,11 +39,14 @@ jobs:
         run: |
           ssh ${{ env.HOST }} '
           rm -f ~/staging/changed.txt
-          for c in ~/staging/*.container; do
+          for c in ~/staging/*.container ~/staging/*.network; do
+            [ -e "$c" ] || continue
             name=$(basename "$c")
             if ! cmp -s "$c" ~/.config/containers/systemd/"$name"; then
               cp "$c" ~/.config/containers/systemd/
-              echo "${name%.container}" >> ~/staging/changed.txt
+              case "$name" in
+                *.container) echo "${name%.container}" >> ~/staging/changed.txt ;;
+              esac
             fi
           done'
 
