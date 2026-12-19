@@ -88,7 +88,7 @@ Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z
 Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=5min
+TimeoutStartSec=1min
 
 # Mount the container's root filesystem read-only. The app can only
 # write to mounted Volumes (/config, /data) — hardens against tampering.
