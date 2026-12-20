@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-# Description= group messaging app
+# Description= group messaging app; debug 1
 
 # Ordering only ("start after X"); does NOT pull X in.
 After=network-online.target
@@ -88,7 +88,7 @@ Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z
 Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=2min
+TimeoutStartSec=1min
 
 # Mount the container's root filesystem read-only. The app can only
 # write to mounted Volumes (/config, /data) — hardens against tampering.
