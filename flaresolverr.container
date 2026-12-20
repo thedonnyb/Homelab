@@ -74,10 +74,10 @@ PublishPort=8191:8191
 
 [Service]
 # Restart policy for the container.
-Restart=on-failure
+Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=3min
+TimeoutStartSec=10minmin
 
 
 [Install]
