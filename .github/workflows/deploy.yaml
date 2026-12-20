@@ -51,11 +51,11 @@ jobs:
       
       - name: Restart changed containers
         run: |
-          ssh ${{ env.HOST }} 
+          ssh ${{ env.HOST }} '
           systemctl --user daemon-reload
           for c in $(cat ~/staging/changed.txt); do
             if [ -f ~/staging/changed.txt ];
             then 
               systemctl --user restart $c
             fi
-          done
+          done '
