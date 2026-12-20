@@ -13,3 +13,9 @@ ci cd pipeline should
     copy containers to user daemon
     start container using csv script
     push to homelab and restart
+
+
+
+matterrmost issue
+- container starting before postgres
+- container had incorrect info for postgres account
