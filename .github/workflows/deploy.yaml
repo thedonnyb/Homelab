@@ -58,3 +58,4 @@ jobs:
             then 
               systemctl --user restart $c
             fi
+          done
