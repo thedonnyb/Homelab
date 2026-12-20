@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-#Description=application that keeps a lookout for new episodes
+#Description=application that keeps a lookout for new episodes; debug 1
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
@@ -80,7 +80,7 @@ Volume=/srv/Pirate/data/:/data:z
 
 [Service]
 # Restart policy for the container.
-Restart=always
+Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
 TimeoutStartSec=3min
