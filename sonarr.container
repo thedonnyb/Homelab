@@ -75,7 +75,7 @@ PublishPort=8989:8989
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 Volume=/srv/Pirate/config/sonarr:/config:Z
-Volume=/srv/Pirate/data:/data:z
+Volume=/srv/Pirate/data/sonarr:/data:z
 
 
 [Service]
@@ -83,7 +83,7 @@ Volume=/srv/Pirate/data:/data:z
 Restart=always
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=300
+TimeoutStartSec=3min
 
 
 [Install]
