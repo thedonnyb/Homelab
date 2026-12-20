@@ -38,13 +38,12 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=1016
-Environment=PGID=1016
+# Environment=PUID=1016
+# Environment=PGID=1016
 Environment=TZ=America/Chicago
 
 # Incase container creates any other files, they know to keep the same env id's
-UserNS=keep-id
-
+# UserNS=keep-id
 
 # Load variables (including secrets) from a gitignored file.
 # EnvironmentFile=%h/<app_name>/.env
@@ -52,19 +51,19 @@ UserNS=keep-id
 # ------ IMAGE ------
 # Image to run. Pin a version tag (e.g. :4.0) instead of :latest.
 # Find images with: podman search <name>
-Image=docker.io/linuxserver/sonarr:4.0.20.3014-ls1
+Image=docker.io/vaultwarden/server:latest
 
 # ------ NETWORKING ------
 # Join a user-defined network so containers reach each other BY NAME.
 # The network is created by a SEPARATE <name>.network file — a .container
 # file does not create one. Value is a network NAME, not an IP.
-Network=proxy.network
+# Network=
 
 # Set this container's hostname (optional).
 HostName=vaultwarden
 
 # Expose a container port to the host for local access.
-# PublishPort=8989:8989
+PublishPort=127.0.0.1:8080:80
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
@@ -79,10 +78,10 @@ Volume=vaultwarden:/data
 
 [Service]
 # Restart policy for the container.
-Restart=on-failure
+Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=10min
+TimeoutStartSec=15min
 
 
 [Install]
