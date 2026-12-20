@@ -65,7 +65,7 @@ Network=cert-bot.network
 HostName=mattermost
 
 # Expose a container port to the host for local access.
-PublishPort=127.0.0.1:8065
+PublishPort=127.0.0.1:8065:8065
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
