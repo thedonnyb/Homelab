@@ -73,15 +73,15 @@ PublishPort=7878:7878
 #   :U = CHOWN the host folder to the container's user (fixes permission errors)
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=/srv/Pirate/config/radarr:/config:Z,U
-Volume=/srv/Pirate/data:/data:z,U
+Volume=/srv/Pirate/config/radarr:/config:Z
+Volume=/srv/Pirate/data:/data:z
 
 [Service]
 # Restart policy for the container.
-Restart=on-failure
+Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=10min
+TimeoutStartSec=15min
 
 
 [Install]
