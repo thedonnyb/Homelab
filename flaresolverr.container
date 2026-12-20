@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-# Description=bypass cloudflare protection
+# Description=bypass cloudflare protection; debug 2
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
