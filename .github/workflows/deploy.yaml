@@ -2,8 +2,6 @@ name: Homelab Maintenance
 on:
   push:
     branches: [main,containers]
-    paths:
-      - '**.container'
 
       
 env:
