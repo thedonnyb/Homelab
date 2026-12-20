@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-#Description=application that keeps a lookout for new episodes; debug 3
+#Description=application that keeps a lookout for new episodes; debug 4
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
