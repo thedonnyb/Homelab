@@ -78,10 +78,10 @@ Volume=/srv/Pirate/data:/data:z,U
 
 [Service]
 # Restart policy for the container.
-Restart=always
+Restart=on-failure
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=300
+TimeoutStartSec=10min
 
 
 [Install]
