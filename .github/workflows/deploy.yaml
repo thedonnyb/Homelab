@@ -54,7 +54,7 @@ jobs:
       - name: Restart changed containers
         run: |
           ssh ${{ env.HOST }} 
-          systemnctl --user daemon-reload
+          systemctl --user daemon-reload
           for $c in ~/staging/changed.txt; do
             if [ -f ~/staging/changed.txt ] > /dev/null;
             then 
