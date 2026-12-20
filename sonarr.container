@@ -83,7 +83,7 @@ Volume=/srv/Pirate/data/:/data:z
 Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=3min
+TimeoutStartSec=10min
 
 
 [Install]
