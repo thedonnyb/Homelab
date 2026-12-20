@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-# Description= group messaging app; debug 3
+# Description= group messaging app
 
 # Ordering only ("start after X"); does NOT pull X in.
 After=network-online.target
@@ -53,7 +53,7 @@ EnvironmentFile=%h/.env/mattermost.env
 # ------ IMAGE ------
 # Image to run. Pin a version tag (e.g. :4.0) instead of :latest.
 # Find images with: podman search <name>
-Image=docker.io/mattermost/mattermost-enterprise-edition:12.0.2
+Image=docker.io/mattermost/mattermost-enterprise-edition:12.2
 
 # ------ NETWORKING ------
 # Join a user-defined network so containers reach each other BY NAME.
@@ -85,7 +85,7 @@ Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z
 
 [Service]
 # Restart policy for the container.
-Restart=no
+Restart=always
 
 # Grace period for slow first image pulls before systemd marks it failed.
 TimeoutStartSec=1min
