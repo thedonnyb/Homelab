@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-# Description= group messaging app; debug 1
+# Description= group messaging app; debug 2
 
 # Ordering only ("start after X"); does NOT pull X in.
 After=network-online.target
