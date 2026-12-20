@@ -1,7 +1,7 @@
 name: Homelab Maintenance
 on:
   push:
-    branches: [main]
+    branches: [main,containers]
     paths:
       - '**.container'
 
@@ -55,8 +55,8 @@ jobs:
         run: |
           ssh ${{ env.HOST }} 
           systemctl --user daemon-reload
-          for $c in ~/staging/changed.txt; do
-            if [ -f ~/staging/changed.txt ] > /dev/null;
+          for c in $(cat ~/staging/changed.txt); do
+            if [ -f ~/staging/changed.txt ];
             then 
               systemctl --user restart $c
-              fi
+            fi
