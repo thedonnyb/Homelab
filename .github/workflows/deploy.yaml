@@ -56,6 +56,6 @@ jobs:
           for c in $(cat ~/staging/changed.txt); do
             if [ -f ~/staging/changed.txt ];
             then 
-              systemctl --user restart $c
+              timeout 70s systemctl --user restart $c
             fi
           done '
