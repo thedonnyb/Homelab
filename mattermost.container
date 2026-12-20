@@ -85,7 +85,7 @@ Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z
 
 [Service]
 # Restart policy for the container.
-Restart=on-failure
+Restart=no
 
 # Grace period for slow first image pulls before systemd marks it failed.
 TimeoutStartSec=2min
