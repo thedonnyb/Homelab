@@ -43,8 +43,8 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=2000
-Environment=PGID=2000
+Environment=PUID=0
+Environment=PGID=0
 Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
