@@ -28,7 +28,7 @@
 [Container]
 # ------ IDENTITY ------
 # Container name. If unset, defaults to systemd-%N.
-ContainerName=bazarr
+ContainerName=homarr
 
 
 # UserNS=keep-id
