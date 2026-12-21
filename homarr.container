@@ -43,10 +43,10 @@ AutoUpdate=registry
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
 Environment=PUID=0
 Environment=PGID=0
-# Environment=TZ=America/Chicago
+Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
-# EnvironmentFile=%h/.env/homarr.env
+EnvironmentFile=%h/.env/homarr.env
 
 # ------ IMAGE ------
 # Image to run. Pin a version tag (e.g. :4.0) instead of :latest.
