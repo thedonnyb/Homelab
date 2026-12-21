@@ -15,7 +15,7 @@
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
 # Description= Prowlarr is an indexer manager. Responsible for finding the necessary documents and files we want to store.
-
+# debug 1
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
