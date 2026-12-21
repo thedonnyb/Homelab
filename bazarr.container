@@ -63,7 +63,7 @@ Network=media.network
 HostName=bazarr
 
 # Expose a container port to the host for local access.
-# PublishPort=6767:6767
+# PublishPort=127.0.0.1:6767:6767
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
@@ -74,7 +74,7 @@ HostName=bazarr
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 Volume=/srv/Pirate/config/bazarr:/config:Z
-Volume=/srv/Pirate/data:/data:z
+Volume=/srv/Pirate/data:/data
 
 
 [Service]

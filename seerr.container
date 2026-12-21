@@ -64,7 +64,7 @@ Network=media.network
 HostName=seerr
 
 # Expose a container port to the host for local access.
-PublishPort=5055:5055
+PublishPort=127.0.0.1:5055:5055
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
@@ -75,7 +75,7 @@ PublishPort=5055:5055
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 Volume=/srv/Pirate/config/seerr:/app/config:Z
-Volume=/srv/Pirate/data:/data:z
+Volume=/srv/Pirate/data:/data
 
 
 [Service]

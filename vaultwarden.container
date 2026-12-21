@@ -78,7 +78,7 @@ Volume=vaultwarden:/data
 
 [Service]
 # Restart policy for the container.
-Restart=no
+Restart=on-failure
 
 # Grace period for slow first image pulls before systemd marks it failed.
 TimeoutStartSec=15min

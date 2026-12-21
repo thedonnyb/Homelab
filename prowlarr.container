@@ -64,7 +64,7 @@ Network=media.network
 HostName=prowlarr
 
 # Expose a container port to the host for local access.
-PublishPort=9696:9696
+PublishPort=127.0.0.1:9696:9696
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
@@ -75,7 +75,7 @@ PublishPort=9696:9696
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 Volume=/srv/Pirate/config/prowlarr:/config:Z
-Volume=/srv/Pirate/data:/data:z
+Volume=/srv/Pirate/data:/data
 
 
 [Service]

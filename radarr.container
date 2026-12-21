@@ -63,7 +63,7 @@ Network=media.network
 HostName=radarr
 
 # Expose a container port to the host for local access.
-PublishPort=7878:7878
+PublishPort=127.0.0.1:7878:7878
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
@@ -74,14 +74,14 @@ PublishPort=7878:7878
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 Volume=/srv/Pirate/config/radarr:/config:Z
-Volume=/srv/Pirate/data:/data:z
+Volume=/srv/Pirate/data:/data
 
 [Service]
 # Restart policy for the container.
-Restart=no
+Restart=on-failure
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=15min
+TimeoutStartSec=10min
 
 
 [Install]
