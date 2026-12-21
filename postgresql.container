@@ -14,15 +14,15 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-# Description=database container for questions & n8n
+# Description=database container
 
 # Ordering only ("start after X"); does NOT pull X in.
 After=network-online.target
 
 # Use together when this container REQUIRES another up first
 # (e.g. an app routed through a VPN container):
-# Requires=name.service
-# After=name.service
+# Requires=[name].service
+# After=[name].service
 
 
 [Container]
@@ -38,12 +38,12 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 #  (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-# Environment=PUID=1000
-# Environment=PGID=1000
-# Environment=TZ=America/Chicago
+# Environment=PUID=
+# Environment=PGID=
+Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
-EnvironmentFile=/home/don/mm-cert-bot/.env
+EnvironmentFile=%h/.env/postgresql.env
 
 # ------ IMAGE ------
 # Image to run. Pin a version tag (e.g. :4.0) instead of :latest.
@@ -60,16 +60,18 @@ Network=cert-bot.network
 HostName=postgresql
 
 # Expose a container port to the host for local access.
-# PublishPort=5432:5432
+# PublishPort=
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 # Volume=%h/<app_name>/config:/config:Z
-Volume=/home/don/mm-cert-bot/data/postgresql/:/var/lib/postgresql:Z,U
+Volume=%h/mm-cert-bot/data/postgresql/:/var/lib/postgresql:Z,U
 
 
 [Service]

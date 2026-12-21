@@ -43,17 +43,17 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=2000
-Environment=PGID=2000
+Environment=PUID=0
+Environment=PGID=0
 Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
-EnvironmentFile=/home/don/.env/mattermost/.env
+EnvironmentFile=%h/.env/mattermost.env
 
 # ------ IMAGE ------
 # Image to run. Pin a version tag (e.g. :4.0) instead of :latest.
 # Find images with: podman search <name>
-Image=docker.io/mattermost/mattermost-enterprise-edition:12.0.2
+Image=docker.io/mattermost/mattermost-enterprise-edition:12.2
 
 # ------ NETWORKING ------
 # Join a user-defined network so containers reach each other BY NAME.
@@ -65,19 +65,22 @@ Network=cert-bot.network
 HostName=mattermost
 
 # Expose a container port to the host for local access.
-# PublishPort=8065:8065
+PublishPort=127.0.0.1:8065:8065
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=/home/don/mm-cert-bot/mattermost/client:/mattermost/client/plugins:Z,U
-Volume=/home/don/mm-cert-bot/mattermost/config:/mattermost/config:Z,U
-Volume=/home/don/mm-cert-bot/data/mattermost:/mattermost/data:z,U
-Volume=/home/don/mm-cert-bot/mattermost/logs:/mattermost/logs:Z,U
-Volume=/home/don/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z,U
+Volume=%h/mm-cert-bot/mattermost/client:/mattermost/client/plugins:Z
+Volume=%h/mm-cert-bot/mattermost/config:/mattermost/config:Z
+Volume=%h/mm-cert-bot/data/mattermost:/mattermost/data:z
+Volume=%h/mm-cert-bot/mattermost/logs:/mattermost/logs:Z
+Volume=%h/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z
+
 
 
 [Service]
@@ -85,7 +88,7 @@ Volume=/home/don/mm-cert-bot/mattermost/plugins:/mattermost/plugins:Z,U
 Restart=always
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=300
+TimeoutStartSec=3min
 
 # Mount the container's root filesystem read-only. The app can only
 # write to mounted Volumes (/config, /data) — hardens against tampering.
@@ -94,4 +97,4 @@ TimeoutStartSec=300
 
 [Install]
 # Makes `systemctl --user enable` auto-start it at login/boot.
-WantedBy=multi-user.target
+WantedBy=default.target

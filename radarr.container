@@ -38,11 +38,11 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=1000
-Environment=PGID=1000
+Environment=PUID=0
+Environment=PGID=0
 Environment=TZ=America/Chicago
 
-UserNS=keep-id
+# UserNS=keep-id
 
 
 # Load variables (including secrets) from a gitignored file.
@@ -63,23 +63,25 @@ Network=media.network
 HostName=radarr
 
 # Expose a container port to the host for local access.
-PublishPort=7878:7878
+PublishPort=127.0.0.1:7878:7878
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/Pirate/config/radarr:/config:Z
-Volume=%h/Pirate/data:/data:z
+Volume=/srv/Pirate/config/radarr:/config:Z
+Volume=/srv/Pirate/data:/data
 
 [Service]
 # Restart policy for the container.
-Restart=always
+Restart=on-failure
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=300
+TimeoutStartSec=10min
 
 
 [Install]

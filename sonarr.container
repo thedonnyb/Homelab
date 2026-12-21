@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-#Description=application that keeps a lookout for new episodes
+#Description=application that keeps a lookout for new episodes;
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
@@ -38,12 +38,12 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=1000
-Environment=PGID=1000
+Environment=PUID=0
+Environment=PGID=0
 Environment=TZ=America/Chicago
 
-#Incase container creates any other files, they know to keep the same env id's
-UserNS=keep-id
+# Incase container creates any other files, they know to keep the same env id's
+# UserNS=keep-id
 
 
 # Load variables (including secrets) from a gitignored file.
@@ -64,24 +64,26 @@ Network=media.network
 HostName=sonarr
 
 # Expose a container port to the host for local access.
-PublishPort=8989:8989
+PublishPort=127.0.0.1:8989:8989
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
 # Volume=<HOST-DIR or SOURCE-VOLUME>:<CONTAINER-DIR>[:OPTIONS]
 #   :Z = PRIVATE SELinux label (only this container)  -> per-app config
 #   :z = SHARED  SELinux label (several containers)   -> media + downloads
+#   :U = CHOWN the host folder to the container's user (fixes permission errors)
+#   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/Pirate/config/sonarr:/config:Z
-Volume=%h/Pirate/data:/data:z
+Volume=/srv/Pirate/config/sonarr:/config:Z
+Volume=/srv/Pirate/data/:/data
 
 
 [Service]
 # Restart policy for the container.
-Restart=always
+Restart=on-failure
 
 # Grace period for slow first image pulls before systemd marks it failed.
-TimeoutStartSec=300
+TimeoutStartSec=10min
 
 
 [Install]
