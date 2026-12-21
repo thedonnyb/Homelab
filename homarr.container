@@ -30,8 +30,8 @@
 # Container name. If unset, defaults to systemd-%N.
 ContainerName=homarr
 
-Turn off label separation for the container.
-# SecurityLabelDisable=disable
+# Turn off label separation for the container.
+SecurityLabelDisable=disable
 
 
 # UserNS=keep-id
