@@ -43,7 +43,7 @@ Environment=PGID=0
 Environment=TZ=America/Chicago
 
 # Incase container creates any other files, they know to keep the same env id's
-UserNS=keep-id
+# UserNS=keep-id
 
 
 # Load variables (including secrets) from a gitignored file.
