@@ -31,7 +31,9 @@
 ContainerName=homarr
 
 Turn off label separation for the container.
-SecurityLabelDisable=disable
+# SecurityLabelDisable=disable
+
+
 # UserNS=keep-id
 
 # Lets `podman auto-update` pull a newer image. Pick ONE:
