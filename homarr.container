@@ -63,7 +63,7 @@ Image=ghcr.io/homarr-labs/homarr:latest
 HostName=homarr
 
 # Expose a container port to the host for local access.
-# PublishPort=127.0.0.1:7575:7575
+PublishPort=127.0.0.1:7575:7575
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
