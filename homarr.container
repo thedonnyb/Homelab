@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-# Description=dashboard
+# Description=main dashboard for homelab monitoring
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
@@ -30,7 +30,8 @@
 # Container name. If unset, defaults to systemd-%N.
 ContainerName=homarr
 
-
+Turn off label separation for the container.
+SecurityLabelDisable=disable
 # UserNS=keep-id
 
 # Lets `podman auto-update` pull a newer image. Pick ONE:
@@ -74,7 +75,7 @@ PublishPort=127.0.0.1:7575:7575
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
 Volume=homarr:/appdata
-
+Volume=/run/user/1016/podman/podman.sock:/run/user/1016/podman/podman.sock
 
 [Service]
 # Restart policy for the container.
