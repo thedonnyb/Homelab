@@ -1,0 +1,29 @@
+---
+- name: Build Bare Metal Server
+  hosts: server
+  remote_user: root
+  
+  tasks:
+    - name: set hostname
+      ansible.builtin.hostname:
+        name: rhel9020
+        use: systemd
+
+    - name: ensure group 'media' exist
+      ansible.builtin.group:
+        name: media
+        gid: 1018
+        state: present
+
+    - name: ensure user 'deploy' and belongs to media group
+      ansible.builtin.user:
+        name: deploy
+        uid: 1016
+        comment: 'automation account'
+        groups:
+          - media 
+        append: true
+        
+        
+        
+        

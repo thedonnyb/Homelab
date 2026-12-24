@@ -1,0 +1,57 @@
+# 01: Ansible Bare Metal Setup
+
+## Goal
+My entire homelab was deleted. Backups I made were that drive. My goal is to get everything back up and running 
+
+## What I lost
+- mattermost
+- arr stack
+- password manager
+- immich
+
+## What I learned
+
+
+
+
+## What I built
+- found ipv4 addresses for my RHEL OS and AlmaLinux OS
+- found ipv6 address for my MacOS
+- placed each address in inventory.ini 
+-  change hostname on rhel
+- create user + group on rhel
+
+
+
+
+## What broke and how I fixed it
+My main drive containing most of my home directory + boot, recently failed giving a 
+'SIG 11' error. despite my efforts and pleading, it unfortunatly never came back
+
+
+
+## Confirming it works
+
+
+
+## Undo requestes
+
+
+
+
+
+
+
+## Docs I used
+https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_inventory.html ==> how to create inventory.ini
+
+https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html#playbook-syntax ==> find vaules to use in my playbook
+
+
+## Playbook syntax used
+
+### bare-metal.yaml
+- name
+- hosts
+- 
+
