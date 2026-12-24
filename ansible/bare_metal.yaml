@@ -8,6 +8,7 @@
       ansible.builtin.hostname:
         name: rhel9020
         use: systemd
+        become: true
 
     - name: ensure group 'media' exist
       ansible.builtin.group:
