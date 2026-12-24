@@ -8,7 +8,7 @@
       ansible.builtin.hostname:
         name: rhel9020
         use: systemd
-        become: true
+      become: true
 
     - name: ensure group 'media' exist
       ansible.builtin.group:
@@ -33,7 +33,6 @@
           - wheel
         append: true
         shell: /bin/bash
-
     - name: login to ansible account via ssh
       ansible.posix.authorized_key:
         user: ansible
