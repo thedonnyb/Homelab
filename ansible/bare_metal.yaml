@@ -1,7 +1,7 @@
 ---
 - name: Build Bare Metal Server
   hosts: server
-  remote_user: root
+  become: true
   
   tasks:
     - name: set hostname
@@ -24,6 +24,18 @@
           - media 
         append: true
         
-        
-        
-        
+    - name: ensure user 'ansible' exist 
+      ansible.builtin.user:
+        name: ansible
+        comment: handle ansible tasks
+        groups:
+          - wheel
+        append: true
+        shell: /bin/bash
+
+    - name: login to ansible account via ssh
+      ansible.posix.authorized_key:
+        user: ansible
+        key: "{{ lookup('file', '~/.ssh/ansible.pub') }}"
+
+
