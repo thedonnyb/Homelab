@@ -42,14 +42,13 @@
     - name: install packages
       ansible.builtin.dnf:
         name:
-          - podman
           - git
         state: latest
 
     - name: install packages
       ansible.builtin.dnf:
         name:
-          - podman:6.2.1
+          - podman
         state: present
 
     - name: create .config file for user 'deploy'
@@ -58,10 +57,66 @@
         group: deploy
         owner: deploy
         mode: '755'
-        recurse: true
         state: directory
 
     - name: ensure user 'deploy' containes run while logged out
       ansible.builtin.command:
         cmd: loginctl enable-linger deploy
         creates: /var/lib/systemd/linger/deploy
+
+
+    - name: copy node-exporter to server
+      ansible.builtin.copy:
+        src: ../containers/node-exporter.container
+        dest: /home/deploy/.config/containers/systemd
+        group: deploy
+        owner: deploy
+        mode: '644'
+
+    - name: start node-exporter 
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      ansible.builtin.systemd_service:
+        name: node-exporter
+        daemon_reload: true
+        scope: user
+        state: started
+
+    - name: create prometheus directory
+      ansible.builtin.file:
+        path: /home/deploy/.prometheus
+        owner: deploy
+        group: deploy
+        mode: '644'
+        state: directory
+
+    - name: copy prometheus yaml into directory
+      ansible.builtin.copy:
+        src: ../prometheus.yml
+        dest: /home/deploy/.prometheus/
+        owner: deploy
+        group: deploy
+        mode: '644'
+        
+
+    - name: copy prometheus to Server
+      ansible.builtin.copy:
+        src: ../containers/prometheus.container
+        dest: /home/deploy/.config/containers/systemd
+        owner: deploy
+        group: deploy
+        mode: '644'
+
+    - name: start prometheus
+      become_user: deploy
+      environment:
+          XDG_RUNTIME_DIR: /run/user/1016
+      ansible.builtin.systemd_service:
+        name: prometheus
+        state: started
+        daemon_reload: true
+        scope: user
+          
+        
+        
