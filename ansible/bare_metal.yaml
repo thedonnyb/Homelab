@@ -2,7 +2,7 @@
 - name: Build Bare Metal Server
   hosts: server
   become: true
-  
+
   tasks:
     - name: set hostname
       ansible.builtin.hostname:
@@ -22,9 +22,9 @@
         uid: 1016
         comment: 'automation account'
         groups:
-          - media 
+          - media
         append: true
-        
+
     - name: ensure user 'ansible' exist 
       ansible.builtin.user:
         name: ansible
@@ -33,9 +33,29 @@
           - wheel
         append: true
         shell: /bin/bash
+
     - name: login to ansible account via ssh
       ansible.posix.authorized_key:
         user: ansible
         key: "{{ lookup('file', '~/.ssh/ansible.pub') }}"
 
+    - name: install packages
+      ansible.builtin.dnf:
+        name:
+          - podman
+          - git
+        state: latest
 
+    - name: create .config file for user 'deploy'
+      ansible.builtin.file:
+        path: /home/deploy/.config/containers/systemd
+        group: deploy
+        owner: deploy
+        mode: '755'
+        recurse: true
+        state: directory
+
+    - name: ensure user 'deploy' containes run while logged out
+      ansible.builtin.command:
+        cmd: loginctl enable-linger deploy
+        creates: /var/lib/systemd/linger/deploy
