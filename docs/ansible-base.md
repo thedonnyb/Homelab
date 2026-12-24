@@ -18,8 +18,10 @@ My entire homelab was deleted. Backups I made were that drive. My goal is to get
 - found ipv4 addresses for my RHEL OS and AlmaLinux OS
 - found ipv6 address for my MacOS
 - placed each address in inventory.ini 
+- create ansible ssh key + sent to rhel 
 -  change hostname on rhel
-- create user + group on rhel
+- create users + group on rhel
+- migrate automation to private ansible account
 
 
 
