@@ -98,7 +98,8 @@
         owner: deploy
         group: deploy
         mode: '644'
-        
+        notify: restart prometheus
+
 
     - name: copy prometheus to Server
       ansible.builtin.copy:
@@ -111,12 +112,21 @@
     - name: start prometheus
       become_user: deploy
       environment:
-          XDG_RUNTIME_DIR: /run/user/1016
+        XDG_RUNTIME_DIR: /run/user/1016
       ansible.builtin.systemd_service:
         name: prometheus
         state: started
         daemon_reload: true
         scope: user
-          
-        
-        
+
+
+  handlers:
+    - name: restart prometheus
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      ansible.builtin.systemd_service:
+        name: prometheus
+        daemon_reload: true
+        scope: user
+        state: restarted
