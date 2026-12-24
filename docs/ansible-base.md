@@ -22,7 +22,10 @@ My entire homelab was deleted. Backups I made were that drive. My goal is to get
 -  change hostname on rhel
 - create users + group on rhel
 - migrate automation to private ansible account
-
+- create user 'deploy' systemd folders
+- tagged podman wih model 6.2.1
+- tagged git with latest [ want to keep up to date ]
+- ensure user 'deploy' background daemons will continue to run longterm
 
 
 

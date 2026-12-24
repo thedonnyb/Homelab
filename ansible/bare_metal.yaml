@@ -46,6 +46,12 @@
           - git
         state: latest
 
+    - name: install packages
+      ansible.builtin.dnf:
+        name:
+          - podman:6.2.1
+        state: present
+
     - name: create .config file for user 'deploy'
       ansible.builtin.file:
         path: /home/deploy/.config/containers/systemd
