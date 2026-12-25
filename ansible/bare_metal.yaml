@@ -119,7 +119,6 @@
         daemon_reload: true
         scope: user
 
-
   handlers:
     - name: restart prometheus
       become_user: deploy
