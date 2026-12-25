@@ -17,31 +17,23 @@ jobs:
       - name: clone repository
         uses: actions/checkout@v7
 
-
       - name: update server & install ansible
         run: |
-          dnf install pipx -y
+          dnf install python3 python3-pip git wget hostname -y
           pipx ensurepath --global
           pipx --version
           pipx install ansible-core
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
           ansible-galaxy collection ansible.posix
 
       - name: print ansible version
         run: ansible-playbook --version
     
-
-  lint:
-    needs: build
-    name: test ansible playbook
-    runs-on: ubuntu-latest
-    steps:
-
       - name: clone repository
         uses: actions/checkout@v7
 
       - name: check ansible syntax via lint
         uses: ansible/ansible-lint@v26.11.1
-
 
       - name: add vm address to inventory-test
         run: |
