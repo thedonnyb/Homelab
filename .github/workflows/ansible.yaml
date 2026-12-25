@@ -6,13 +6,15 @@ on:
 
 env:
   playbook: ansible/bare_metal.yaml
-  PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+  
 
 jobs:
   build:
     name: install ansible 
     runs-on: ubuntu-latest
     container: rockylinux/rockylinux:9
+    env:
+      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/binS
     steps:
 
       - name: clone repository
@@ -22,19 +24,14 @@ jobs:
         run: bash install.sh
 
       - name: update path
-        run: | 
-          pipx ensurepath
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
+        run: pipx ensurepath
 
       - name: install ansible.posix on server
-        run: ~/.local/bin/ansible-galaxy collection install ansible.posix
+        run: ansible-galaxy collection install ansible.posix
         
 
       - name: print ansible version
         run: ansible-playbook --version
-    
-      - name: clone repository
-        uses: actions/checkout@v7
 
       - name: check ansible syntax via lint
         uses: ansible/ansible-lint@v26.11.1
