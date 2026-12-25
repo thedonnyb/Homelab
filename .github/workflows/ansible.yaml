@@ -6,6 +6,7 @@ on:
 
 env:
   playbook: ansible/bare_metal.yaml
+  PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
 
 jobs:
   build:
