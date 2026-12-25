@@ -20,6 +20,9 @@ jobs:
       - name: update server & install ansible
         run: bash install.sh
 
+      - name: update path
+        run: pipx ensurepath
+
       - name: install ansible.posix
         run: ansbile-galaxy collection install ansible.posix
 
