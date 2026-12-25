@@ -21,7 +21,9 @@ jobs:
         run: bash install.sh
 
       - name: update path
-        run: pipx ensurepath
+        run: | 
+          pipx ensurepath
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: install ansible.posix on server
         run: ansible-galaxy collection install ansible.posix
