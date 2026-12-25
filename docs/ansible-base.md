@@ -36,7 +36,9 @@ don@mpro:~/Github/Homelab/ansible$
 My main drive containing most of my home directory + boot, recently failed giving a 
 'SIG 11' error. despite my efforts and pleading, it unfortunatly never came back
 
+tried splitting ansible pipeline into two jobs, ran into issue with theirer having to redo evertything from previus job or just merge, i chose to merge
 
+- running into issue with pipx, not sure why i im getting error cannot find pipx
 
 ## Confirming it works
 
