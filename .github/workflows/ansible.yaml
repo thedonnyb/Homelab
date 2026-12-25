@@ -23,8 +23,9 @@ jobs:
       - name: update path
         run: pipx ensurepath
 
-      - name: install ansible.posix
-        run: ansbile-galaxy collection install ansible.posix
+      - name: install ansible.posix on server
+        run: ansible-galaxy collection install ansible.posix
+        
 
       - name: print ansible version
         run: ansible-playbook --version
