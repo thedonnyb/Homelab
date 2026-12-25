@@ -10,14 +10,14 @@ env:
 
 jobs:
   build:
-    name: install ansible 
+    name: install ansible  
     runs-on: ubuntu-latest
     container: rockylinux/rockylinux:9
     env:
       PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/binS
     steps:
 
-      - name: clone repository
+      - name: clone repository (debugssss)
         uses: actions/checkout@v7
 
       - name: update server & install ansible
