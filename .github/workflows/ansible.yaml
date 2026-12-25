@@ -27,7 +27,7 @@ jobs:
           run: ansible-playbook --version
 
         - name: check ansible syntax via lint
-          uses: ansible/ansible-lint@main
+          uses: arhuman/ansible-static-lint@v0.8.0
 
         - name: add vm address to inventory-test
           run: |
