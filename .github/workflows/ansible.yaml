@@ -6,15 +6,14 @@ on:
 
 env:
   playbook: ansible/bare_metal.yaml
-  
 
 jobs:
   build:
-    name: install ansible  
+    name: TEST Ansible 
     runs-on: ubuntu-latest
     container: rockylinux/rockylinux:9
     env:
-      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/binS
+      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
     steps:
 
       - name: clone repository (debugssss)
