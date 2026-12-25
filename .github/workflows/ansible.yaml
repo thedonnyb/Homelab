@@ -1,0 +1,43 @@
+name: Ansible Playbook Testing
+on: 
+    push: 
+        branches: 
+            - ansible
+
+env:
+  playbook: ansible/bare_metal.yaml
+
+jobs:
+    build:
+        name: test ansible playbook
+        runs-on: ubuntu-latest
+        container: rockylinux/rockylinux:9
+        steps:
+
+        - name: clone repository
+          uses: actions/checkout@v7
+
+        - name: update server
+          run: sudo dnf update -y
+
+        - name: install ansible
+          uses: alex-oleshkevich/setup-ansible@v1.0.1
+          with:
+              version: "9.3.0"
+
+        - name: print ansible version
+          run: ansible-playbook --version
+
+        - name: check ansible syntax via lint
+          uses: ansible/ansible-lint@main
+
+        - name: add vm address to inventory-test
+          run: |
+            IP=$(hostname -I | awk '{print $1}') 
+            cat << EOF > inventory-test
+            [server]
+            $IP
+            EOF
+
+        - name: test playbook on vm
+          run: ansible-playbook -i inventory-test ${{env.playbook}}
