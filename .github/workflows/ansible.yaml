@@ -17,13 +17,11 @@ jobs:
         - name: clone repository
           uses: actions/checkout@v7
 
-        - name: update server
-          run: dnf update -y
 
-        - name: install ansible
-          uses: alex-oleshkevich/setup-ansible@v1.0.1
-          with:
-              version: "9.3.0"
+        - name: update server & install ansible
+          run: |
+            dnf update -y
+            dnf install ansible-core -y
 
         - name: print ansible version
           run: ansible-playbook --version
