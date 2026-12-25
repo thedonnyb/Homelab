@@ -18,13 +18,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: update server & install ansible
-        run: |
-          dnf install python3 python3-pip git wget hostname -y
-          pipx ensurepath --global
-          pipx --version
-          pipx install ansible-core
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-          ansible-galaxy collection ansible.posix
+        run: bash install.sh
+
+      - name: install ansible.posix
+        run: ansbile-galaxy collection install ansible.posix
 
       - name: print ansible version
         run: ansible-playbook --version
