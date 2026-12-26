@@ -20,7 +20,7 @@ jobs:
 
       - name: install ansible
         run: |
-          python3 -m pip install --user ansible-core==2.12.3
+          python3 -m pip install --user ansible-core==2.22.1
           ansible --version
           
 
