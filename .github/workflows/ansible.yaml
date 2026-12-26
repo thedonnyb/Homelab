@@ -20,9 +20,6 @@ jobs:
 
         - name: check ansible syntax via lint
           uses: ansible/ansible-lint@v26.11.1
-          with:
-            working_directory: bare_metal.yaml
-            requirements_file: requirements.yaml
 
         - name: add vm address to inventory-test
           run: |
