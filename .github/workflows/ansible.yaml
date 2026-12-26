@@ -9,9 +9,9 @@ env:
 
 jobs:
       build:
-      name: TEST Ansible 
-      runs-on: ubuntu-latest
-      steps:
+        name: TEST Ansible 
+        runs-on: ubuntu-latest
+        steps:
         - uses: actions/checkout@v7
         - uses: actions/setup-python@v7
 
