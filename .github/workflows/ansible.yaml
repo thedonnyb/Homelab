@@ -36,4 +36,4 @@ jobs:
                   cat inventory-test
 
               - name: test playbook 
-                run: ansible-playbook -c podman -i inventory-test  ${{env.playbook}} 
+                run: ansible-playbook -i inventory-test  ${{env.playbook}} 
