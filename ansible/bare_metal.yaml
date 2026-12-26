@@ -65,15 +65,16 @@
 
 
     - name: Copy node-exporter to server
+      become: true
       ansible.builtin.copy:
         src: ../containers/node-exporter.container
         dest: /home/deploy/.config/containers/systemd
         group: deploy
         owner: deploy
         mode: '644'
-      become: true
 
-    - name: Start node-exporter
+
+    - name: Start node exporter
       become: true
       become_user: deploy
       environment:
