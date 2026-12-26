@@ -9,6 +9,8 @@
         name: rhel9020
         use: systemd
       become: true
+      tags:
+      - never
 
     - name: Ensure group 'media' exist
       ansible.builtin.group:
