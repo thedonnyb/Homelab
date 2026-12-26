@@ -20,6 +20,9 @@ jobs:
 
               - name: check ansible syntax via lint
                 uses: ansible/ansible-lint@v26.11.1
+                with:
+                  args: ansible/bare_metal.yaml
+                  requirements_file: ansible/requirements.yaml
 
               - name: add vm address to inventory-test
                 run: |
@@ -29,5 +32,5 @@ jobs:
                   $IP
                   EOF
 
-              - name: test playbook on vm
-                run: ansible-playbook -i inventory-test ${{env.playbook}}
+              - name: test playbook 
+                run: ansible-playbook -i inventory-test ${{env.playbook}} 
