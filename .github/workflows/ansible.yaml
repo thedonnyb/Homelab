@@ -33,6 +33,7 @@ jobs:
                   [server]
                   practice ansible_connection=podman ansible_user=root
                   EOF
+                  cat inventory-test
 
               - name: test playbook 
                 run: ansible-playbook -i inventory-test ${{env.playbook}} 
