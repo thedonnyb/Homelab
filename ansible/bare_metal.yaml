@@ -25,7 +25,7 @@
           - media
         append: true
 
-    - name: Ensure user 'ansible' exist 
+    - name: Ensure user 'ansible' exist
       ansible.builtin.user:
         name: ansible
         comment: handle ansible tasks
@@ -43,7 +43,7 @@
       ansible.builtin.dnf:
         name:
           - git
-        state: latest
+        state: present
 
     - name: Install packages
       ansible.builtin.dnf:
