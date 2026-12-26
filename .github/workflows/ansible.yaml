@@ -36,4 +36,4 @@ jobs:
                   cat inventory-test
 
               - name: test playbook 
-                run: ansible-playbook -i inventory-test ${{env.playbook}} 
+                run: ansible-playbook -i -c inventory-test  ${{env.playbook}} 
