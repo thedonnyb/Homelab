@@ -71,6 +71,7 @@
         group: deploy
         owner: deploy
         mode: '644'
+      become: true
 
     - name: Start node-exporter
       become: true
