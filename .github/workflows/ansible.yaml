@@ -11,26 +11,23 @@ jobs:
   build:
     name: TEST Ansible 
     runs-on: ubuntu-latest
-    container: rockylinux/rockylinux:9
-    env:
-      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
 
-      - name: clone repository (debugssss)
-        uses: actions/checkout@v7
+      - name: check python version
+        run: python3 -m pip -V
 
-      - name: update server & install ansible
-        run: bash install.sh
+      - name: install ansible
+        run: |
+          python3 -m pip install --user ansible-core==2.12.3
+          ansible --version
+          
 
-      - name: update path
-        run: pipx ensurepath
 
       - name: install ansible.posix on server
         run: ansible-galaxy collection install ansible.posix
-        
 
-      - name: print ansible version
-        run: ansible-playbook --version
 
       - name: check ansible syntax via lint
         uses: ansible/ansible-lint@v26.11.1
