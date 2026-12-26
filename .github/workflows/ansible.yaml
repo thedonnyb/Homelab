@@ -8,15 +8,15 @@ env:
     playbook: ansible/bare_metal.yaml
 
 jobs:
-      build:
-        name: TEST Ansible 
-        runs-on: ubuntu-latest
-        steps:
-        - uses: actions/checkout@v7
-        - uses: actions/setup-python@v7
+    build:
+          name: test ansible
+          runs-on: ubuntu-latest
+          steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-python@v7
 
-        - name: check python version
-          run: python3 -m pip -V
+            - name: check python version
+              run: python3 -m pip -V
 
         - name: check ansible syntax via lint
           uses: ansible/ansible-lint@v26.11.1
