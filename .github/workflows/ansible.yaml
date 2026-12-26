@@ -24,12 +24,14 @@ jobs:
                   args: ansible/bare_metal.yaml
                   requirements_file: ansible/requirements.yml
 
-              - name: add vm address to inventory-test
+              - name: start container
+                run: podman run -d --name practice --privileged docker.io/rockylinux/rockylinux:9-ubi-init
+
+              - name: write inventory-test
                 run: |
-                  IP=$(hostname -I | awk '{print $1}')
                   cat << EOF > inventory-test
                   [server]
-                  $IP ansible_connection=local
+                  practice ansible_connection=podman ansible_user=root
                   EOF
 
               - name: test playbook 
