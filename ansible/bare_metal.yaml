@@ -81,7 +81,7 @@
         XDG_RUNTIME_DIR: /run/user/1016
       ansible.builtin.systemd_service:
         name: node-exporter
-        daemon_reload: true
+        daemon_reexec: true
         scope: user
         state: started
 
