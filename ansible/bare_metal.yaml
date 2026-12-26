@@ -4,19 +4,19 @@
   become: true
 
   tasks:
-    - name: set hostname
+    - name: Set hostname
       ansible.builtin.hostname:
         name: rhel9020
         use: systemd
       become: true
 
-    - name: ensure group 'media' exist
+    - name: Ensure group 'media' exist
       ansible.builtin.group:
         name: media
         gid: 1018
         state: present
 
-    - name: ensure user 'deploy' and belongs to media group
+    - name: Ensure user 'deploy' and belongs to media group
       ansible.builtin.user:
         name: deploy
         uid: 1016
@@ -25,7 +25,7 @@
           - media
         append: true
 
-    - name: ensure user 'ansible' exist 
+    - name: Ensure user 'ansible' exist 
       ansible.builtin.user:
         name: ansible
         comment: handle ansible tasks
@@ -34,24 +34,24 @@
         append: true
         shell: /bin/bash
 
-    - name: login to ansible account via ssh
+    - name: Login to ansible account via ssh
       ansible.posix.authorized_key:
         user: ansible
         key: "{{ lookup('file', '~/.ssh/ansible.pub') }}"
 
-    - name: install packages
+    - name: Install packages
       ansible.builtin.dnf:
         name:
           - git
         state: latest
 
-    - name: install packages
+    - name: Install packages
       ansible.builtin.dnf:
         name:
           - podman
         state: present
 
-    - name: create .config file for user 'deploy'
+    - name: Create .config file for user 'deploy'
       ansible.builtin.file:
         path: /home/deploy/.config/containers/systemd
         group: deploy
@@ -59,13 +59,13 @@
         mode: '755'
         state: directory
 
-    - name: ensure user 'deploy' containes run while logged out
+    - name: Ensure user 'deploy' containes run while logged out
       ansible.builtin.command:
         cmd: loginctl enable-linger deploy
         creates: /var/lib/systemd/linger/deploy
 
 
-    - name: copy node-exporter to server
+    - name: Copy node-exporter to server
       ansible.builtin.copy:
         src: ../containers/node-exporter.container
         dest: /home/deploy/.config/containers/systemd
@@ -73,7 +73,8 @@
         owner: deploy
         mode: '644'
 
-    - name: start node-exporter 
+    - name: Start node-exporter
+      become: true
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
@@ -83,7 +84,7 @@
         scope: user
         state: started
 
-    - name: create prometheus directory
+    - name: Create prometheus directory
       ansible.builtin.file:
         path: /home/deploy/.prometheus
         owner: deploy
@@ -91,7 +92,7 @@
         mode: '644'
         state: directory
 
-    - name: copy prometheus yaml into directory
+    - name: Copy prometheus yaml into directory
       ansible.builtin.copy:
         src: ../prometheus.yml
         dest: /home/deploy/.prometheus/
@@ -101,7 +102,7 @@
         notify: restart prometheus
 
 
-    - name: copy prometheus to Server
+    - name: Copy prometheus to Server
       ansible.builtin.copy:
         src: ../containers/prometheus.container
         dest: /home/deploy/.config/containers/systemd
@@ -109,7 +110,8 @@
         group: deploy
         mode: '644'
 
-    - name: start prometheus
+    - name: Start prometheus
+      become: true
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
@@ -120,7 +122,8 @@
         scope: user
 
   handlers:
-    - name: restart prometheus
+    - name: Restart prometheus
+      become: true
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
