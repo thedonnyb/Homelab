@@ -2,6 +2,7 @@
 - name: Build Bare Metal Server
   hosts: server
   become: true
+  connection: podman
 
   tasks:
     - name: Set hostname
@@ -43,11 +44,6 @@
       ansible.builtin.dnf:
         name:
           - git
-        state: present
-
-    - name: Install packages
-      ansible.builtin.dnf:
-        name:
           - podman
         state: present
 
