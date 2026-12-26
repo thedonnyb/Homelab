@@ -26,8 +26,8 @@ jobs:
 
               - name: start container
                 run: | 
-                podman run -d --name practice --privileged docker.io/rockylinux/rockylinux:9-ubi-init
-                podman exec practice dnf install sudo -y
+                  podman run -d --name practice --privileged docker.io/rockylinux/rockylinux:9-ubi-init
+                  podman exec practice dnf install sudo -y
               - name: write inventory-test
                 run: |
                   cat << EOF > inventory-test
