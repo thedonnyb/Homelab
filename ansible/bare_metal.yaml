@@ -10,7 +10,7 @@
         use: systemd
       become: true
       tags:
-      - never
+        - never
 
     - name: Ensure group 'media' exist
       ansible.builtin.group:
