@@ -40,6 +40,7 @@
       ansible.posix.authorized_key:
         user: ansible
         key: "{{ lookup('file', '~/.ssh/ansible.pub') }}"
+      tags: never
 
     - name: Install packages
       ansible.builtin.dnf:
@@ -55,6 +56,7 @@
         owner: deploy
         mode: '755'
         state: directory
+      tags: never
 
     - name: Ensure user 'deploy' containes run while logged out
       ansible.builtin.command:
