@@ -56,7 +56,6 @@
         owner: deploy
         mode: '755'
         state: directory
-      tags: never
 
     - name: Ensure user 'deploy' containes run while logged out
       ansible.builtin.command:
