@@ -9,25 +9,25 @@ env:
 
 jobs:
     build:
-          name: test ansible
-          runs-on: ubuntu-latest
-          steps:
-            - uses: actions/checkout@v7
-            - uses: actions/setup-python@v7
+        name: test ansible
+        runs-on: ubuntu-latest
+        steps:
+              - uses: actions/checkout@v7
+              - uses: actions/setup-python@v7
 
-            - name: check python version
-              run: python3 -m pip -V
+              - name: check python version
+                run: python3 -m pip -V
 
-            - name: check ansible syntax via lint
-              uses: ansible/ansible-lint@v26.11.1
+              - name: check ansible syntax via lint
+                uses: ansible/ansible-lint@v26.11.1
 
-            - name: add vm address to inventory-test
-              run: |
-                IP=$(hostname -I | awk '{print $1}') 
-                cat << EOF > inventory-test
-                [server]
-                $IP
-                EOF
+              - name: add vm address to inventory-test
+                run: |
+                  IP=$(hostname -I | awk '{print $1}')
+                  cat << EOF > inventory-test
+                  [server]
+                  $IP
+                  EOF
 
-            - name: test playbook on vm
-              run: ansible-playbook -i inventory-test ${{env.playbook}}
+              - name: test playbook on vm
+                run: ansible-playbook -i inventory-test ${{env.playbook}}
