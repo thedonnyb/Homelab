@@ -24,6 +24,14 @@ jobs:
                 terraform fmt -check -diff -recursive
                 terraform validate
 
+
+            - name: Make SSH key
+              run: |
+                mkdir -p ~/.ssh
+                ssh-keygen -t ed25519 -N "" -f ~/.ssh/ci
+                echo "TF_VAR_ssh_public_key=$(cat ~/.ssh/ci.pub)" >> "$GITHUB_ENV"
+
+
             - name: plan terraform
               run: cd terraform && terraform plan
 
