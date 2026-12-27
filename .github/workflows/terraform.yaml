@@ -12,7 +12,7 @@ jobs:
             - uses: actions/checkout@v7
 
             - name: Init terraform
-              run: cd terraform & terraform init
+              run: cd terraform && terraform init
 
             - name: format terraform
               run: | 
