@@ -9,7 +9,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: hashicorp/setup-terraform@v4
-            - uses: action/checkout@v4
+            - uses: actions/checkout@v7
 
             - name: Init terraform
               run: terraform init
