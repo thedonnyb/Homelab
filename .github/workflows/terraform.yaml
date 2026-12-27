@@ -20,7 +20,7 @@ jobs:
                 terraform validate
 
             - name: plan terraform
-              run: terraform plan
+              run: cd terraform && terraform plan
 
 
 
