@@ -1,0 +1,26 @@
+name: Terraform lint
+on:
+    push:
+        branches:
+            - terraform
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: hashicorp/setup-terraform@v4
+            - uses: action/checkout@v4
+
+            - name: Init terraform
+              run: terraform init
+
+            - name: format terraform
+              run: | 
+                terraform fmt -check -diff -recursive
+                terraform validate
+
+            - name: plan terraform
+              run: terraform plan
+
+
+

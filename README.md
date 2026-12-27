@@ -41,3 +41,8 @@ Ran podman system renumber as deploy, and Podman works again. No undo.
 Stopped all of deploy's services. Undo: systemctl --user start with the same list.
 Moved the broken Quadlet to ~/vaultwarden.container.broken. Undo: move it back. It's safe to delete now.
 Deleted the empty vaultwarden volume, recreated it, fixed the tar's owner with chown deploy:deploy, and imported your real data. Undo: podman volume rm vaultwarden. The tars stay as backups.
+
+
+created terraform branch
+
+had issues with testing playing in github actions, want to expand devops so I will be creating an aws instance using terraform, to then test the playbook , destrop and send to cd pipeline
