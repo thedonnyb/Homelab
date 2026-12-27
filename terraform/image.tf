@@ -1,4 +1,5 @@
-
+# search for and use selected image
+# get id for registered image
 
 data "aws_ami" "rocky" {
   most_recent = true
