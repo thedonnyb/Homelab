@@ -1,5 +1,4 @@
 # Find this variable name and save the value
-
 variable "ssh_public_key" {
   type = string
 }

@@ -1,6 +1,4 @@
-# set the terrafrom version, cloud provider, and 
-# cloud provider version
-
+# Download necessary pkgs for provider. Set pkg versions for terraform and provider
 
 terraform {
   required_version = ">= 1.2"
