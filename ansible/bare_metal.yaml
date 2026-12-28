@@ -123,7 +123,7 @@
         scope: user
 
   handlers:
-    - name: Restart prometheus
+    - name: restart prometheus
       become: true
       become_user: deploy
       environment:
