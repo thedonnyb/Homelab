@@ -100,7 +100,7 @@
         owner: deploy
         group: deploy
         mode: '644'
-      notify: restart prometheus
+
 
 
     - name: Copy prometheus to Server
@@ -110,6 +110,7 @@
         owner: deploy
         group: deploy
         mode: '644'
+      notify: Restart prometheus
 
     - name: Start prometheus
       become: true
@@ -123,7 +124,7 @@
         scope: user
 
   handlers:
-    - name: restart prometheus
+    - name: Restart prometheus
       become: true
       become_user: deploy
       environment:
