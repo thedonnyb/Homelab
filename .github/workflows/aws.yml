@@ -1,5 +1,5 @@
 name: Testing inside Virtual Machine
-on: [push]
+on: [workflow_call]
 jobs:
     ec2:
         runs-on: ubuntu-latest

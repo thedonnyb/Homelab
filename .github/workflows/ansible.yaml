@@ -1,8 +1,5 @@
 name: Ansible Playbook Testing
-on:
-    push:
-        branches:
-            - ansible
+on: [workflow_call]
 
 env:
     playbook: ansible/bare_metal.yaml

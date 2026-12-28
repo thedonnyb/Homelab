@@ -1,8 +1,5 @@
 name: Terraform lint
-on:
-    push:
-        branches:
-            - terraform
+on: [workflow_call]
 
 jobs:
     lint:
