@@ -1,0 +1,90 @@
+---
+- name: Intstall Monitors
+  hosts: server
+  become: true
+
+  tasks:
+    - name: Copy node-exporter to server
+      become: true
+      ansible.builtin.copy:
+        src: ../containers/node-exporter.container
+        dest: /home/deploy/.config/containers/systemd
+        group: deploy
+        owner: deploy
+        mode: '644'
+
+    - name: Create prometheus directory
+      ansible.builtin.file:
+        path: /home/deploy/monitor/prometheus
+        owner: deploy
+        group: deploy
+        mode: '644'
+        state: directory
+
+    - name: Copy prometheus yaml into directory
+      ansible.builtin.copy:
+        src: ../prometheus.yml
+        dest: /home/deploy/monitor/prometheus/
+        owner: deploy
+        group: deploy
+        mode: '644'
+
+
+    - name: Copy prometheus to Server
+      ansible.builtin.copy:
+        src: ../containers/prometheus.container
+        dest: /home/deploy/.config/containers/systemd
+        owner: deploy
+        group: deploy
+        mode: '644'
+      notify: restart prometheus
+
+
+    - name: Create Grafana directory
+      ansible.builtin.file:
+        path: /home/deploy/monitor/grafana
+        owner: deploy
+        group: deploy
+        mode: '644'
+        state: directory
+
+    - name: Create grafana volume
+      ansible.builtin.file:
+        path: /home/deploy/monitor/grafana/storage
+        owner: deploy
+        group: deploy
+        mode: '644'
+        state: directory
+
+    - name: Copy Grafana to server
+      ansible.builtin.copy:
+        src: ../containers/grafana.container
+        dest: /home/deploy/.config/containers/systemd
+        owner: deploy
+        group: deploy
+        mode: '644'
+      notify: Restart grafana
+
+  handlers:
+    - name: Restart prometheus
+      become: true
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      ansible.builtin.systemd_service:
+        name: prometheus
+        daemon_reload: true
+        scope: user
+        state: restarted
+
+    - name: Restart grafana
+      become: true
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      ansible.builtin.systemd_service:
+        name: grafana
+        daemon_reload: true
+        scope: user
+        state: restarted
+        
