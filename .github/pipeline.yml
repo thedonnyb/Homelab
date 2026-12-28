@@ -1,0 +1,15 @@
+name: Pipeline
+on: [push]
+jobs:
+    terraform:
+        uses: ./.github/workflows/terraform.yaml
+        secrets: inherit
+
+    ansible:
+        needs: terraform
+        uses: ./.github/workflows/ansible.yaml
+
+    aws:
+        needs: ansible
+        uses: ./.github/workflows/aws.yml
+        secrets: inherit
