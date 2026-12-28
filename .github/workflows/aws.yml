@@ -37,3 +37,7 @@ jobs:
 
             - name: run playbook
               run: ansible-playbook -i inventory-test bare_metal.yaml
+
+            - name: destroy server
+              if: always()
+              run: terraform -chdir=terraform destroy -auto-approve
