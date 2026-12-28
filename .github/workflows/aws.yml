@@ -13,7 +13,14 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - uses: hashicorp/setup-terraform@v4
+            - uses: actions/setup-python@v7
+              with:
+                python-version: "3.13"
 
+            - name: install ansible
+              run: pip install ansible
+
+              
             # add ssh key to github enviroment
             - name: Make ssh key
               run: |
