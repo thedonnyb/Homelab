@@ -35,10 +35,5 @@ jobs:
             - name: plan terraform
               run: cd terraform && terraform plan
 
-            - name: Create server
-              run: cd terraform && terraform apply -auto-approve
-
-            - name: Destroy server
-              if: always()
-              run: cd terraform && terraform destroy -auto-approve
-
+            - name: Send public ip to requirements_file
+              run: terraform output
