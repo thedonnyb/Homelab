@@ -36,7 +36,7 @@ jobs:
               run: ansible server -i inventory-test -m wait_for_connection
 
             - name: run playbook
-              run: ansible-playbook -i inventory-test bare_metal.yaml
+              run: ansible-playbook -i inventory-test ansible/bare_metal.yaml
 
             - name: destroy server
               if: always()
