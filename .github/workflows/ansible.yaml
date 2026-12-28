@@ -8,7 +8,6 @@ env:
     playbook: ansible/bare_metal.yaml
 
 jobs:
-    needs: terraform
     build:
         name: test ansible
         runs-on: ubuntu-latest

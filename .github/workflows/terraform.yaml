@@ -34,8 +34,3 @@ jobs:
 
             - name: plan terraform
               run: cd terraform && terraform plan
-
-#            - name: Send public ip to file
-#              run: |
-#                cd terraform
-#                terraform output
