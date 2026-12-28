@@ -1,3 +1,5 @@
+# Ansible pipeline lints ansible playbook for any syntax errors
+
 name: Ansible Playbook Testing
 on: [workflow_call]
 
@@ -11,13 +13,15 @@ jobs:
         steps:
               - uses: actions/checkout@v7
               - uses: actions/setup-python@v7
+                with:
+                  python-version: "3.13"
 
               - name: check python version
                 run: python3 -m pip -V
 
               - name: check ansible syntax via lint
-                uses: ansible/ansible-lint@v26.11.1
-                with:
-                  args: ansible/bare_metal.yaml
-                  requirements_file: ansible/requirements.yml
+                run: pip install ansible
+
+              - name: lint ansible playbook
+                run: ansible-playbook --syntax-check
 

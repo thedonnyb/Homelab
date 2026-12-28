@@ -1,3 +1,5 @@
+# Terraform pipeline lints all tf files, only passing correct syntax
+
 name: Terraform lint
 on: [workflow_call]
 
@@ -16,7 +18,7 @@ jobs:
             - name: Init terraform
               run: cd terraform && terraform init
 
-            - name: format terraform
+            - name: check format terraform
               run: | 
                 terraform fmt -check -diff -recursive
                 terraform validate

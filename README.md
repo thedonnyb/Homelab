@@ -46,3 +46,12 @@ Deleted the empty vaultwarden volume, recreated it, fixed the tar's owner with c
 created terraform branch
 
 had issues with testing playing in github actions, want to expand devops so I will be creating an aws instance using terraform, to then test the playbook , destrop and send to cd pipeline
+
+running into error with https://galaxy.ansible.com/ , website has been down since Dec 26th. Options presented to me were either 
+- replace 'ansible-core' pkg with 'ansible'
+- use full github pkg url
+
+since im not well versed in github pkg urls
+im removing ansible/ansible-lint for right now,
+replacing with direct pip installation and a simple syntax check.
+i understand im losing some of the utilization right now, but as long as the essentails, I will continue 

@@ -1,3 +1,5 @@
+# Main Pipeline that runs several pipeline in order
+
 name: Pipeline
 on: [push]
 jobs:

@@ -1,4 +1,5 @@
-name: Testing inside Virtual Machine
+# AWS pipeline deploys an ec2 instance, 
+name: testing inside virtual machine
 on: [workflow_call]
 jobs:
     ec2:
@@ -13,18 +14,21 @@ jobs:
             - uses: actions/checkout@v7
             - uses: hashicorp/setup-terraform@v4
 
+            # add ssh key to github enviroment
             - name: Make ssh key
               run: |
                 mkdir -p ~/.ssh
                 ssh-keygen -t ed25519 -f ~/.ssh/ci -N ""
                 echo TF_VAR_ssh_public_key=$(cat ~/.ssh/ci.pub) >> $GITHUB_ENV
 
+            # set up terraform folder
             - name: initilaize  terraform
               run: terraform -chdir=terraform init
 
             - name: create server
               run: terraform  -chdir=terraform apply -auto-approve
 
+          # send ec2 ip address to inventory file
             - name: create inventory
               run: |
                 cat << EOF > inventory-test
@@ -32,6 +36,7 @@ jobs:
                 $(terraform -chdir=terraform output -raw) ansible_user=rocky ansible_ssh_private_key_file=~/.ssh/ci
                 EOF
 
+          # allow server to complete build
             - name: wait for server
               run: ansible server -i inventory-test -m wait_for_connection
 
