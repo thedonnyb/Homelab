@@ -3,7 +3,7 @@ on: [workflow_call]
 
       
 env:
-  HOST: deploy@rhel9020
+  HOST: deploy@rhel
 
 jobs:
   deploy:
