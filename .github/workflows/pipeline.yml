@@ -15,3 +15,8 @@ jobs:
         needs: ansible
         uses: ./.github/workflows/aws.yml
         secrets: inherit
+
+    deploy:
+        needs: aws
+        uses: ./.github/workflows/deploy.yaml
+        secrets: inherit
