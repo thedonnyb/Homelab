@@ -4,6 +4,7 @@ on: [workflow_call]
       
 env:
   HOST: deploy@rhel
+  PLAYBOOK: ansible/monitor.yml
 
 jobs:
   deploy:
@@ -31,6 +32,10 @@ jobs:
 
       - name: Check syntax
         run: ssh ${{ env.HOST }} 'QUADLET_UNIT_DIRS=$HOME/staging:$HOME/.config/containers/systemd /usr/libexec/podman/quadlet -dryrun -user > /dev/null'
+
+
+      - name: run playbook
+        run: ansible-playbook ${{env.PLAYBOOK}}
 
       - name: Install files
         run: |
