@@ -4,7 +4,7 @@ name: Ansible Playbook Testing
 on: [workflow_call]
 
 env:
-    playbook: ansible/bare_metal.yaml
+    PLAYBOOK: ansible/monitor.yaml
 
 jobs:
     build:
@@ -23,5 +23,5 @@ jobs:
                 run: pip install ansible
 
               - name: lint ansible playbook
-                run: ansible-playbook --syntax-check ansible/bare_metal.yaml
+                run: ansible-playbook --syntax-check ${{env.PLAYBOOK}}
 
