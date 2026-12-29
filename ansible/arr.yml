@@ -1,0 +1,10 @@
+---
+- name: 
+  hosts: server
+  become: true
+
+  tasks:
+    - name: Create Directory
+      ansible.builtin.file:
+        path: /home/deploy/Pirate
+        
