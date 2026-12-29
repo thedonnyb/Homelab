@@ -1,4 +1,4 @@
-# Ansible pipeline lints ansible playbook for any syntax errors
+# (debug) Ansible pipeline lints ansible playbook for any syntax errors
 
 name: Ansible Playbook Testing
 on: [workflow_call]
