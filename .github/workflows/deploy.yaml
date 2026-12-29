@@ -25,7 +25,7 @@ jobs:
 
       - name: Copy ssh over 
         run: | 
-          ssh-copy-id -n ${{env.HOST}}
+          ssh-copy-id -n -i ~/.ssh/id_ed25519 ${{env.HOST}}
 
           
       - name: Copy files to staging
