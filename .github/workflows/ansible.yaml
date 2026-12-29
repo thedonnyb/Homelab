@@ -4,7 +4,7 @@ name: Ansible Playbook Testing
 on: [workflow_call]
 
 env:
-    PLAYBOOK: ansible/monitor.yaml
+    PLAYBOOK: ansible/monitor.yml
 
 jobs:
     build:
