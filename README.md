@@ -55,3 +55,12 @@ since im not well versed in github pkg urls
 im removing ansible/ansible-lint for right now,
 replacing with direct pip installation and a simple syntax check.
 i understand im losing some of the utilization right now, but as long as the essentails, I will continue 
+
+
+created and tested monitor.yml, error occured due to user and directories not existing
+solution, copy items frkm bare_metal.yaml over
+considering creating a skeleton server pipeline since ansible utilizeis idempotency 
+i know already existing items will not be duplicated, howver curious if it will restart containers
+
+since previous server had created connection to github, had to delete all values inside KNOWN_HOSTS and SSH_KEY
+ended up confusing myself try
