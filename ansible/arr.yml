@@ -18,8 +18,12 @@
 
     - name: Create Directory
       ansible.builtin.file:
-        path: /home/deploy/Pirate/
+        path: "/srv/Pirate/data/{{item}}"
         owner: deploy
         group: deploy
         mode: '755'
         state: directory
+      loop:
+        - downloads
+        - movies
+        - tv

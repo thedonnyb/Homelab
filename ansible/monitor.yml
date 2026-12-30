@@ -5,6 +5,58 @@
 
   tasks:
 
+
+    - name: Ensure group 'media' exist
+      ansible.builtin.group:
+        name: media
+        gid: 1018
+        state: present
+
+    - name: Ensure user 'deploy' and belongs to media group
+      ansible.builtin.user:
+        name: deploy
+        uid: 1016
+        comment: 'automation account'
+        groups:
+          - media
+        append: true
+
+    - name: Ensure user 'ansible' exist
+      ansible.builtin.user:
+        name: ansible
+        comment: handle ansible tasks
+        groups:
+          - wheel
+        append: true
+        shell: /bin/bash
+
+    - name: Login to ansible account via ssh
+      ansible.posix.authorized_key:
+        user: ansible
+        key: "{{ lookup('file', '~/.ssh/ansible.pub') }}"
+      tags: never
+
+    - name: Install packages
+      ansible.builtin.dnf:
+        name:
+          - git
+          - podman
+        state: present
+
+    - name: Create .config file for user 'deploy'
+      ansible.builtin.file:
+        path: /home/deploy/.config/containers/systemd
+        group: deploy
+        owner: deploy
+        mode: '755'
+        state: directory
+
+    - name: Ensure user 'deploy' containes run while logged out
+      ansible.builtin.command:
+        cmd: loginctl enable-linger deploy
+        creates: /var/lib/systemd/linger/deploy
+
+
     - name: Copy node-exporter to server
       become: true
       ansible.builtin.copy:
@@ -109,4 +161,3 @@
         daemon_reload: true
         scope: user
         state: restarted
-        
