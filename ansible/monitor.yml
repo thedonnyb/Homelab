@@ -89,10 +89,10 @@
 
     - name: Create prometheus directory
       ansible.builtin.file:
-        path: /home/deploy/monitor/prometheus
+        path: /home/deploy/monitor/prometheus/data
         owner: deploy
         group: deploy
-        mode: '644'
+        mode: '755'
         state: directory
 
     - name: Copy prometheus yaml into directory
@@ -101,7 +101,7 @@
         dest: /home/deploy/monitor/prometheus/
         owner: deploy
         group: deploy
-        mode: '644'
+        mode: '755'
 
 
     - name: Copy prometheus to Server

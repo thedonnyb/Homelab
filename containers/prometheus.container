@@ -76,7 +76,7 @@ PublishPort=127.0.0.1:9090:9090
 #   :U = CHOWN the host folder to the container's user (fixes permission errors)
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=%h/.prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:Z
+Volume=%h/monitor/prometheus/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:Z
 Volume=prometheus-data:/prometheus
 
 [Service]
