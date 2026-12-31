@@ -111,7 +111,7 @@
         owner: deploy
         group: deploy
         mode: '644'
-      notify: restart prometheus
+      notify: Restart prometheus
 
 
     - name: Create Grafana directory
