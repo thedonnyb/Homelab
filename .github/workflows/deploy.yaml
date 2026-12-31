@@ -3,7 +3,7 @@ on: [workflow_call]
 
       
 env:
-  HOST: deploy@rhel
+  HOST: ansible@rhel
   PLAYBOOK: ansible/monitor.yml
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - name: Set up SSH key
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+          echo "${{ secrets.ANSIBLE_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           echo "${{ vars.KNOWN_HOSTS }}" > ~/.ssh/known_hosts
 
