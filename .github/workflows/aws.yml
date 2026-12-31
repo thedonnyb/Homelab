@@ -51,6 +51,9 @@ jobs:
             - name: run playbook
               run: ansible-playbook -i inventory-test ${{env.PLAYBOOK}}
 
+          - name: debug
+            run: 
+
             - name: destroy server
               if: always()
               run: terraform -chdir=terraform destroy -auto-approve
