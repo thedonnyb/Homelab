@@ -53,7 +53,7 @@ jobs:
 
             - name: debug
               if: failure()
-              run: ansible server -i inventory-test -b -m shell "journalctl UID=1016 --no-pager | tail -n 40"
+              run: ansible server -i inventory-test -b -m shell -a "journalctl UID=1016 --no-pager | tail -n 40"
 
             - name: destroy server
               if: always()

@@ -1,13 +1,13 @@
 ---
 
-- name:
+- name: Arr Stack
   hosts: server
   become: true
 
   tasks:
     - name: Create Directory
       ansible.builtin.file:
-        path: "/srv/Pirate/{{item}}"
+        path: "/srv/Pirate/{{ item }}"
         owner: deploy
         group: deploy
         mode: '755'
@@ -18,7 +18,7 @@
 
     - name: Create Directory
       ansible.builtin.file:
-        path: "/srv/Pirate/data/{{item}}"
+        path: "/srv/Pirate/data/{{ item }}"
         owner: deploy
         group: deploy
         mode: '755'
@@ -27,3 +27,18 @@
         - downloads
         - movies
         - tv
+      
+
+    - name: Create config folders
+      ansible.builtin.file:
+        group: deploy
+        path: /srv/Pirate/config/{{ item }}
+        owner: deploy
+        mode: '755'
+        state: directory
+      loop:
+        - sonarr
+        - radarr
+        - prowlarr
+        - bazarr
+
