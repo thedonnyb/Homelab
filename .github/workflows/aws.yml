@@ -12,52 +12,50 @@ jobs:
 
 
         steps:
-          - uses: tailscale/github-action@v3
-            with:
-              authkey: ${{ secrets.TS_AUTHKEY }}
-          - uses: actions/checkout@v7
-          - uses: hashicorp/setup-terraform@v4
-          - uses: actions/setup-python@v7
-            with:
-              python-version: "3.13"
 
-          - name: install ansible
-            run: pip install ansible
+            - uses: actions/checkout@v7
+            - uses: hashicorp/setup-terraform@v4
+            - uses: actions/setup-python@v7
+              with:
+                python-version: "3.13"
+
+            - name: install ansible
+              run: pip install ansible
 
 
             # add ssh key to github enviroment
-          - name: Make ssh key
-            run: |
-              mkdir -p ~/.ssh
-              ssh-keygen -t ed25519 -f ~/.ssh/ci -N ""
-              echo TF_VAR_ssh_public_key=$(cat ~/.ssh/ci.pub) >> $GITHUB_ENV
+            - name: Make ssh key
+              run: |
+                mkdir -p ~/.ssh
+                ssh-keygen -t ed25519 -f ~/.ssh/ci -N ""
+                echo TF_VAR_ssh_public_key=$(cat ~/.ssh/ci.pub) >> $GITHUB_ENV
 
             # set up terraform folder
-          - name: initilaize  terraform
-            run: terraform -chdir=terraform init
+            - name: initilaize  terraform
+              run: terraform -chdir=terraform init
 
-          - name: create server
-            run: terraform  -chdir=terraform apply -auto-approve
+            - name: create server
+              run: terraform  -chdir=terraform apply -auto-approve
 
           # send ec2 ip address to inventory file
-          - name: create inventory
-            run: |
-              cat << EOF > inventory-test
-              [server]
-              $(terraform -chdir=terraform output -raw public_ip) ansible_user=rocky ansible_ssh_private_key_file=~/.ssh/ci
-              EOF
+            - name: create inventory
+              run: |
+                cat << EOF > inventory-test
+                [server]
+                $(terraform -chdir=terraform output -raw public_ip) ansible_user=rocky ansible_ssh_private_key_file=~/.ssh/ci
+                EOF
 
           # allow server to complete build
-          - name: wait for server
-            run: ansible server -i inventory-test -m wait_for_connection
+            - name: wait for server
+              run: ansible server -i inventory-test -m wait_for_connection
 
-          - name: run playbook
-            run: ansible-playbook -i inventory-test ${{env.PLAYBOOK}}
+            - name: run playbook
+              run: ansible-playbook -i inventory-test ${{env.PLAYBOOK}}
 
-          - name: debug
-            if: failure()
-            run: ansible server -i inventory-test -b -m shell -a "journalctl UID=1016 --no-pager | tail -n 40"
+            - name: debug
+              if: failure()
+              run: ssh -i ~/.ssh/ci rocky@$(terraform -chdir=terraform output -raw public_ip) "journalctl UID=1016 --no-pager | tail -n 40"
 
-          - name: destroy server
-            if: always()
-            run: terraform -chdir=terraform destroy -auto-approve
+            - name: destroy server
+              if: always()
+              run: terraform -chdir=terraform destroy -auto-approve
