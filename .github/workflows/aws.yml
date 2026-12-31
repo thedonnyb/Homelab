@@ -52,6 +52,7 @@ jobs:
               run: ansible-playbook -i inventory-test ${{env.PLAYBOOK}}
 
             - name: debug
+              if: failure()
               run: ansible server -i inventory-test -b -m "journalctl UID=1016 --no-pager | tail -n 40"
 
             - name: destroy server
