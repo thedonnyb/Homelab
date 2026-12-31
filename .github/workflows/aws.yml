@@ -54,7 +54,7 @@ jobs:
 
             - name: debug
               if: failure()
-              run: ssh -i ~/.ssh/ci rocky@$(terraform -chdir=terraform output -raw public_ip) "journalctl UID=1016 --no-pager | tail -n 40"
+              run: ssh -i ~/.ssh/ci rocky@$(terraform -chdir=terraform output -raw public_ip) "journalctl _UID=1016 --no-pager | tail -n 40"
 
             - name: destroy server
               if: always()
