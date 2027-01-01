@@ -33,6 +33,8 @@ jobs:
       - name: Check syntax
         run: ssh ${{ env.HOST }} 'QUADLET_UNIT_DIRS=$HOME/staging:$HOME/.config/containers/systemd /usr/libexec/podman/quadlet -dryrun -user > /dev/null'
 
+      - name: Check inventory file
+        run: ansible --version && ansible-config validate
 
       - name: run playbook
         run: ansible-playbook ${{env.PLAYBOOK}}
