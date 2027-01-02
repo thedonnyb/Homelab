@@ -97,7 +97,7 @@
         path: /home/deploy/monitor/grafana
         owner: deploy
         group: deploy
-        mode: '644'
+        mode: '755'
         state: directory
 
     - name: Create grafana volume
@@ -105,7 +105,7 @@
         path: /home/deploy/monitor/grafana/storage
         owner: deploy
         group: deploy
-        mode: '644'
+        mode: '755'
         state: directory
 
     - name: Copy Grafana to server
