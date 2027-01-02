@@ -14,7 +14,8 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-Description=<short description>
+Description=Grafana dashboards
+
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
