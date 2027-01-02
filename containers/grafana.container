@@ -14,7 +14,7 @@
 
 [Unit]
 # Human-readable label shown in `systemctl status` and the journal.
-# Description=<short description>
+Description=<short description>
 
 # Ordering only ("start after X"); does NOT pull X in.
 # After=network-online.target
@@ -41,9 +41,9 @@ AutoUpdate=registry
 # One Environment= per variable. PUID/PGID/TZ are LinuxServer.io conventions.
 # TZ is just an env var — there is no separate Timezone= key.
 # (DO NOT HARDCODE SECRETS — use EnvironmentFile for those.)
-Environment=PUID=0
-Environment=PGID=0
-# Environment=TZ=America/Chicago
+# Environment=PUID=0
+# Environment=PGID=0
+Environment=TZ=America/Chicago
 
 # Load variables (including secrets) from a gitignored file.
 # EnvironmentFile=%h/<app_name>/.env
@@ -63,7 +63,7 @@ Network=host
 HostName=grafana
 
 # Expose a container port to the host for local access.
-# PublishPort=127.0.0.1:7000:7000
+PublishPort=127.0.0.1:7000:7000
 
 # ------ STORAGE ------
 # Persist data on the host so it survives container recreation.
