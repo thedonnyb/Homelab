@@ -74,7 +74,7 @@ PublishPort=127.0.0.1:7000:7000
 #   :U = CHOWN the host folder to the container's user (fixes permission errors)
 #   Combine options with commas, e.g. :Z,U
 #   %h expands to your home directory.
-Volume=/home/deploy/monitor/grafana/storage:/var/lib/grafana:z
+Volume=grafana-data:/var/lib/grafana
 
 
 [Service]
