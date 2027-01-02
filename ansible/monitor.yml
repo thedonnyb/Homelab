@@ -80,6 +80,7 @@
         owner: deploy
         group: deploy
         mode: '755'
+      notify: Restart prometheus
 
     - name: Copy prometheus to Server
       copy:
@@ -116,8 +117,7 @@
         mode: '644'
       notify: Restart grafana
 
-  handlers:
-    - name: Restart node-exporter
+    - name: Start node-exporter
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
@@ -127,7 +127,7 @@
         scope: user
         state: started
 
-    - name: Restart prometheus
+    - name: Start prometheus
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
@@ -137,7 +137,7 @@
         scope: user
         state: started
 
-    - name: Restart grafana
+    - name: Start grafana
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
@@ -146,5 +146,37 @@
         daemon_reload: true
         scope: user
         state: started
+
+
+  handlers:
+    - name: Restart node-exporter
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      systemd_service:
+        name: node-exporter
+        daemon_reload: true
+        scope: user
+        state: restarted
+
+    - name: Restart prometheus
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      systemd_service:
+        name: prometheus
+        daemon_reload: true
+        scope: user
+        state: restarted
+
+    - name: Restart grafana
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      systemd_service:
+        name: grafana
+        daemon_reload: true
+        scope: user
+        state: restarted
 
 
