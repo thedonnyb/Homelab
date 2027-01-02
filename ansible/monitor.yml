@@ -5,7 +5,6 @@
 
   tasks:
 
-
     - name: Ensure group 'media' exist
       group:
         name: media
@@ -129,7 +128,6 @@
         state: restarted
 
     - name: Restart prometheus
-      become: true
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
@@ -140,7 +138,6 @@
         state: restarted
 
     - name: Restart grafana
-      become: true
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
