@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: gacts/install-podman@v1
 
       - name: Join Tailscale
         uses: tailscale/github-action@v3
@@ -25,17 +26,14 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           echo "${{ vars.KNOWN_HOSTS }}" > ~/.ssh/known_hosts
 
-          
-      - name: Copy files to staging
-        run: |
-          ssh ${{ env.HOST }} 'mkdir -p ~/staging'
-          scp containers/*.container containers/*.network ${{ env.HOST }}:~/staging/
-
       - name: Check syntax
         run: ssh ${{ env.HOST }} 'QUADLET_UNIT_DIRS=$HOME/staging:$HOME/.config/containers/systemd /usr/libexec/podman/quadlet -dryrun -user > /dev/null'
 
       - name: Check inventory file
         run: ansible --version && ansible-config validate
+
+      - name: run playbook
+        run: ansible-playbook ${{env.PLAYBOOK}}
 
       - name: run playbook
         run: ansible-playbook ${{env.PLAYBOOK}}
