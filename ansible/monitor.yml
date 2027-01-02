@@ -125,7 +125,7 @@
         name: node-exporter
         daemon_reload: true
         scope: user
-        state: restarted
+        state: started
 
     - name: Restart prometheus
       become_user: deploy
@@ -135,7 +135,7 @@
         name: prometheus
         daemon_reload: true
         scope: user
-        state: restarted
+        state: started
 
     - name: Restart grafana
       become_user: deploy
@@ -145,6 +145,6 @@
         name: grafana
         daemon_reload: true
         scope: user
-        state: restarted
+        state: started
 
 
