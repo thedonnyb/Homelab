@@ -7,13 +7,13 @@
 
 
     - name: Ensure group 'media' exist
-      ansible.builtin.group:
+      group:
         name: media
         gid: 1018
         state: present
 
     - name: Ensure user 'deploy' and belongs to media group
-      ansible.builtin.user:
+      user:
         name: deploy
         uid: 1016
         comment: 'automation account'
@@ -22,7 +22,7 @@
         append: true
 
     - name: Ensure user 'ansible' exist
-      ansible.builtin.user:
+      user:
         name: ansible
         comment: handle ansible tasks
         groups:
@@ -37,14 +37,14 @@
       tags: never
 
     - name: Install packages
-      ansible.builtin.dnf:
+      dnf:
         name:
           - git
           - podman
         state: present
 
-    - name: Create .config file for user 'deploy'
-      ansible.builtin.file:
+    - name: Create .config path for user 'deploy'
+      file:
         path: /home/deploy/.config/containers/systemd
         group: deploy
         owner: deploy
@@ -52,60 +52,38 @@
         state: directory
 
     - name: Ensure user 'deploy' containes run while logged out
-      ansible.builtin.command:
+      command:
         cmd: loginctl enable-linger deploy
         creates: /var/lib/systemd/linger/deploy
 
 
     - name: Copy node-exporter to server
-      become: true
-      ansible.builtin.copy:
+      copy:
         src: ../containers/node-exporter.container
         dest: /home/deploy/.config/containers/systemd
         group: deploy
         owner: deploy
         mode: '644'
-
-
-    - name: Start node exporter
-      become: true
-      become_user: deploy
-      environment:
-        XDG_RUNTIME_DIR: /run/user/1016
-      ansible.builtin.systemd_service:
-        name: node-exporter
-        daemon_reload: true
-        scope: user
-        state: started
-
-    - name: Copy node-exporter to server
-      become: true
-      ansible.builtin.copy:
-        src: ../containers/node-exporter.container
-        dest: /home/deploy/.config/containers/systemd
-        group: deploy
-        owner: deploy
-        mode: '644'
+      notify: Restart node-exporter
 
     - name: Create prometheus directory
-      ansible.builtin.file:
-        path: /home/deploy/monitor/prometheus/data
+      file:
+        path: /home/deploy/monitor/prometheus
         owner: deploy
         group: deploy
         mode: '755'
         state: directory
 
     - name: Copy prometheus yaml into directory
-      ansible.builtin.copy:
+      copy:
         src: ../prometheus.yml
         dest: /home/deploy/monitor/prometheus/
         owner: deploy
         group: deploy
         mode: '755'
 
-
     - name: Copy prometheus to Server
-      ansible.builtin.copy:
+      copy:
         src: ../containers/prometheus.container
         dest: /home/deploy/.config/containers/systemd
         owner: deploy
@@ -115,7 +93,7 @@
 
 
     - name: Create Grafana directory
-      ansible.builtin.file:
+      file:
         path: /home/deploy/monitor/grafana
         owner: deploy
         group: deploy
@@ -123,7 +101,7 @@
         state: directory
 
     - name: Create grafana volume
-      ansible.builtin.file:
+      file:
         path: /home/deploy/monitor/grafana/storage
         owner: deploy
         group: deploy
@@ -131,7 +109,7 @@
         state: directory
 
     - name: Copy Grafana to server
-      ansible.builtin.copy:
+      copy:
         src: ../containers/grafana.container
         dest: /home/deploy/.config/containers/systemd
         owner: deploy
@@ -140,12 +118,22 @@
       notify: Restart grafana
 
   handlers:
+    - name: Restart node-exporter
+      become_user: deploy
+      environment:
+        XDG_RUNTIME_DIR: /run/user/1016
+      systemd_service:
+        name: node-exporter
+        daemon_reload: true
+        scope: user
+        state: restarted
+
     - name: Restart prometheus
       become: true
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
-      ansible.builtin.systemd_service:
+      systemd_service:
         name: prometheus
         daemon_reload: true
         scope: user
@@ -156,8 +144,10 @@
       become_user: deploy
       environment:
         XDG_RUNTIME_DIR: /run/user/1016
-      ansible.builtin.systemd_service:
+      systemd_service:
         name: grafana
         daemon_reload: true
         scope: user
         state: restarted
+
+
