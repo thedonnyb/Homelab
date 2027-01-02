@@ -5,6 +5,7 @@ on: [workflow_call]
 env:
   HOST: ansible@rhel
   PLAYBOOK: ansible/monitor.yml
+  ANSIBLE_CONFIG: ansible/ansible.cfg
 
 jobs:
   deploy:
